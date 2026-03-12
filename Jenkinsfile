@@ -1,26 +1,28 @@
+
 pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                git url: 'https://github.com/ursmaheshj/Student_Management.git', branch: 'master'
+                git url: 'https://github.com/ursmaheshj/Student_Management.git', branch: 'main'
             }
         }
 
         stage('Build & Deploy') {
             steps {
                 // Navigate to project directory
-                sh 'cd $WORKSPACE'
 
                 // Ensure Docker Compose is installed
-                sh 'docker compose version'
+             //   sh 'sudo docker ps -a'
 
                 // Build and start containers
                 sh '''
-                    docker compose down
-                    docker compose build
-                    docker compose up -d
+                    sudo docker build -t python:t1 .
+                    sudo  docker run -d -P python:t1
+
+                 
+                    
                 '''
             }
         }
